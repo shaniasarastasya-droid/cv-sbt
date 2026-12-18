@@ -1,0 +1,452 @@
+<!DOCTYPE html><html class="light" lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Dashboard Pelanggan - CV SBT Industrial</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+
+
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#00236f",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#54647a",
+                    "outline-variant": "#c5c5d3",
+                    "border-subtle": "#e2e8f0",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#341100",
+                    "on-error": "#ffffff",
+                    "on-primary-container": "#90a8ff",
+                    "tertiary-fixed-dim": "#ffb691",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#757682",
+                    "on-error-container": "#93000a",
+                    "primary-container": "#1e3a8a",
+                    "on-tertiary-fixed-variant": "#773205",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-tint": "#4059aa",
+                    "surface-container": "#eceef0",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#191c1e",
+                    "inverse-primary": "#b6c4ff",
+                    "status-shipped": "#8b5cf6",
+                    "secondary-container": "#d0e1fb",
+                    "tertiary": "#4b1c00",
+                    "status-cancelled": "#ef4444",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#ffdbcb",
+                    "surface-variant": "#e0e3e5",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "on-secondary-fixed": "#0b1c30",
+                    "error-container": "#ffdad6",
+                    "status-verified": "#10b981",
+                    "surface": "#f7f9fb",
+                    "on-primary-fixed": "#00164e",
+                    "on-surface": "#191c1e",
+                    "surface-bright": "#f7f9fb",
+                    "primary-fixed": "#dce1ff",
+                    "surface-dim": "#d8dadc",
+                    "on-tertiary-container": "#f39461",
+                    "tertiary-container": "#6e2c00",
+                    "status-completed": "#059669",
+                    "inverse-on-surface": "#eff1f3",
+                    "secondary": "#505f76",
+                    "background": "#f7f9fb",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-primary-fixed-variant": "#264191",
+                    "status-processing": "#3b82f6",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "status-pending": "#f59e0b",
+                    "on-surface-variant": "#444651",
+                    "inverse-surface": "#2d3133",
+                    "surface-container-low": "#f2f4f6",
+                    "secondary-fixed": "#d3e4fe"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-sm": "12px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "margin-desktop": "32px",
+                    "stack-lg": "48px",
+                    "stack-xs": "4px",
+                    "stack-md": "24px",
+                    "base": "8px",
+                    "container-max-width": "1280px"
+            },
+            "fontFamily": {
+                    "label-sm": ["JetBrains Mono"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #f7f9fb; color: #191c1e; }
+        .sidebar-active {
+            background-color: #d0e1fb;
+            color: #54647a;
+            font-weight: 700;
+            border-radius: 0.25rem;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-surface-container-low border-r border-border-subtle flex flex-col p-stack-md gap-stack-sm z-50">
+<div class="mb-stack-lg">
+<h1 class="text-headline-sm font-headline-sm font-bold text-on-surface">Area Administrasi</h1>
+<p class="text-body-sm font-body-sm text-secondary">Partner ID: SBT-2024</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container font-bold rounded-lg scale-[0.98] transition-transform" href="#">
+<svg class="icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M13 9V3h8v6zM3 13V3h8v10zm10 8V11h8v10zM3 21v-6h8v6z"/></svg>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#"><svg class="icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M6.5 11L12 2l5.5 9zm11 11q-1.875 0-3.187-1.312T13 17.5t1.313-3.187T17.5 13t3.188 1.313T22 17.5t-1.312 3.188T17.5 22M3 21.5v-8h8v8z"/></svg><span class="font-label-md text-label-md">Katalog Produk</span></a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#"><svg class="icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M3.875 19.125Q3 18.25 3 17H1V6q0-.825.588-1.412T3 4h14v4h3l3 4v5h-2q0 1.25-.875 2.125T18 20t-2.125-.875T15 17H9q0 1.25-.875 2.125T6 20t-2.125-.875m2.838-1.412Q7 17.425 7 17t-.288-.712T6 16t-.712.288T5 17t.288.713T6 18t.713-.288m12 0Q19 17.426 19 17t-.288-.712T18 16t-.712.288T17 17t.288.713T18 18t.713-.288M17 13h4.25L19 10h-2z"/></svg><span class="font-label-md text-label-md">Status Pesanan</span></a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#"><svg class="icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 21q-3.45 0-6.012-2.287T3.05 13H5.1q.35 2.6 2.313 4.3T12 19q2.925 0 4.963-2.037T19 12t-2.037-4.962T12 5q-1.725 0-3.225.8T6.25 8H9v2H3V4h2v2.35q1.275-1.6 3.113-2.475T12 3q1.875 0 3.513.713t2.85 1.924t1.925 2.85T21 12t-.712 3.513t-1.925 2.85t-2.85 1.925T12 21m2.8-4.8L11 12.4V7h2v4.6l3.2 3.2z"/></svg><span class="font-label-md text-label-md">Riwayat Pesanan</span></a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<svg class="icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="m9.25 22l-.4-3.2q-.325-.125-.612-.3t-.563-.375L4.7 19.375l-2.75-4.75l2.575-1.95Q4.5 12.5 4.5 12.338v-.675q0-.163.025-.338L1.95 9.375l2.75-4.75l2.975 1.25q.275-.2.575-.375t.6-.3l.4-3.2h5.5l.4 3.2q.325.125.613.3t.562.375l2.975-1.25l2.75 4.75l-2.575 1.95q.025.175.025.338v.674q0 .163-.05.338l2.575 1.95l-2.75 4.75l-2.95-1.25q-.275.2-.575.375t-.6.3l-.4 3.2zm2.8-6.5q1.45 0 2.475-1.025T15.55 12t-1.025-2.475T12.05 8.5q-1.475 0-2.488 1.025T8.55 12t1.013 2.475T12.05 15.5"/></svg>
+<span class="font-label-md text-label-md">Pengaturan Akun</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<svg class="icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12.838 17.638q.362-.363.362-.888t-.362-.888t-.888-.362t-.887.363t-.363.887t.363.888t.887.362t.888-.363M11.05 14.15h1.85q0-.825.188-1.3t1.062-1.3q.65-.65 1.025-1.238T15.55 8.9q0-1.4-1.025-2.15T12.1 6q-1.425 0-2.312.75T8.55 8.55l1.65.65q.125-.45.563-.975T12.1 7.7q.8 0 1.2.438t.4.962q0 .5-.3.938t-.75.812q-1.1.975-1.35 1.475t-.25 1.825M12 22q-2.075 0-3.9-.787t-3.175-2.138T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22"/></svg>
+<span class="font-label-md text-label-md">Bantuan</span>
+</a>
+</nav>
+<div class="mt-auto pt-stack-md border-t border-border-subtle">
+<button class="w-full bg-primary text-on-primary py-3 px-4 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all mb-4">
+                Buat Pesanan Baru
+            </button>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<svg class="icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h7v2H5v14h7v2zm11-4l-1.375-1.45l2.55-2.55H9v-2h8.175l-2.55-2.55L16 7l5 5z"/></svg>
+<span class="font-label-md text-label-md">Keluar</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="ml-[280px] min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-margin-desktop py-4 bg-surface border-b border-border-subtle">
+<div class="flex items-center gap-stack-md">
+<span class="text-headline-md font-headline-md font-bold text-primary">CV SBT Industrial</span>
+<div class="hidden md:flex gap-6 items-center ml-stack-lg">
+<a class="text-secondary hover:text-primary transition-colors font-label-md text-label-md" href="#">Katalog</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md text-label-md" href="#">Produk Baru</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md text-label-md" href="#">Promo</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md text-label-md" href="#">Lacak Pesanan</a>
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<div class="relative group">
+<span class="absolute inset-y-0 left-3 flex items-center text-outline">
+<svg class="icon text-[20px]" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="m19.6 21l-6.3-6.3q-.75.6-1.725.95T9.5 16q-2.725 0-4.612-1.888T3 9.5t1.888-4.612T9.5 3t4.613 1.888T16 9.5q0 1.1-.35 2.075T14.7 13.3l6.3 6.3zM9.5 14q1.875 0 3.188-1.312T14 9.5t-1.312-3.187T9.5 5T6.313 6.313T5 9.5t1.313 3.188T9.5 14"/></svg>
+</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container rounded-full border-none focus:ring-2 focus:ring-primary w-64 text-body-sm font-body-sm" placeholder="Cari klem atau wiremesh..." type="text">
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-secondary hover:bg-surface-container-low rounded-full">
+<svg class="icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M5.588 21.413Q5 20.825 5 20t.588-1.412T7 18t1.413.588T9 20t-.587 1.413T7 22t-1.412-.587m10 0Q15 20.825 15 20t.588-1.412T17 18t1.413.588T19 20t-.587 1.413T17 22t-1.412-.587M5.2 4h14.75q.575 0 .875.513t.025 1.037l-3.55 6.4q-.275.5-.737.775T15.55 13H8.1L7 15h12v2H7q-1.125 0-1.7-.987t-.05-1.963L6.6 11.6L3 4H1V2h3.25z"/></svg>
+<span class="absolute top-0 right-0 bg-error text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">3</span>
+</button>
+<button class="p-2 text-secondary hover:bg-surface-container-low rounded-full">
+<svg class="icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M4 19v-2h2v-7q0-2.075 1.25-3.687T10.5 4.2v-.7q0-.625.438-1.062T12 2t1.063.438T13.5 3.5v.7q2 .5 3.25 2.113T18 10v7h2v2zm8 3q-.825 0-1.412-.587T10 20h4q0 .825-.587 1.413T12 22"/></svg>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-container overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a business male customer for a B2B platform profile. He is wearing a clean white shirt against a neutral studio background. The lighting is bright and corporate, emphasizing a clean and professional look suitable for an industrial dashboard interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnyBfsdfaL6tqauwJuQd5xsKyfhL5_DXV3JE8CRWPNh2VrAplpS3eo2uu5tkBLvOiAy6QcV9m4fIGJx2H9uNKqoszBSpJNWp4JW_6_2-_hMQ7E4e7XtKsGCYgMfPel7_wZKyuyqR5E8U59Nm4iAbhGrF7ootRWf2j59To--Azttiwylh7HAWCEFTOox68dO-ofgl1hPHwuUDbX7Mz1UQsl44pWhDdryQA-A_OG0j8iPvIDMcJ3ANfLMBJf67xY-3IbbWmYwCU7rtE">
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-margin-desktop space-y-stack-md">
+<!-- Hero Bento Section -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Profile Summary -->
+<div class="col-span-12 lg:col-span-8 bg-white p-stack-md rounded-xl border border-border-subtle flex flex-col justify-between relative overflow-hidden">
+<div class="relative z-10">
+<h2 class="text-headline-lg font-headline-lg text-primary mb-2">Selamat Datang, Budi Santoso</h2>
+<p class="text-body-lg font-body-lg text-secondary mb-6">Kelola pesanan industrial Anda dengan lebih efisien hari ini.</p>
+<div class="grid grid-cols-3 gap-stack-md">
+<div class="bg-surface-container-low p-4 rounded-lg border border-border-subtle">
+<p class="text-label-sm font-label-sm text-outline mb-1">ID PELANGGAN</p>
+<p class="text-headline-sm font-headline-sm text-primary">SBT-CUST-9921</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-border-subtle">
+<p class="text-label-sm font-label-sm text-outline mb-1">PESANAN AKTIF</p>
+<p class="text-headline-sm font-headline-sm text-status-processing">02 Unit</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-border-subtle">
+<p class="text-label-sm font-label-sm text-outline mb-1">TOTAL PO (BULAN INI)</p>
+<p class="text-headline-sm font-headline-sm text-primary">Rp 42.5M</p>
+</div>
+</div>
+</div>
+<!-- Decorative element -->
+<div class="absolute -right-12 -bottom-12 opacity-5 pointer-events-none">
+<svg class="icon text-[240px]" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M2 22V9.975L9 7v2l5-2v3h8v12zm9-4h2v-4h-2zm-4 0h2v-4H7zm8 0h2v-4h-2zm6.8-9.5h-4.625l.85-6.5H21z"/></svg>
+</div>
+</div>
+<!-- Quick Menu -->
+<div class="col-span-12 lg:col-span-4 grid grid-cols-1 gap-stack-sm">
+<button class="flex items-center justify-between p-stack-md bg-primary text-on-primary rounded-xl hover:opacity-90 transition-all group">
+<div class="flex items-center gap-4">
+<svg class="icon text-[32px]" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M6.5 11L12 2l5.5 9zm11 11q-1.875 0-3.187-1.312T13 17.5t1.313-3.187T17.5 13t3.188 1.313T22 17.5t-1.312 3.188T17.5 22M3 21.5v-8h8v8z"/></svg>
+<div class="text-left">
+<p class="font-headline-sm text-headline-sm">Katalog Produk</p>
+<p class="text-body-sm font-body-sm opacity-80">Jelajahi Mesh &amp; Clamp</p>
+</div>
+</div>
+<svg class="icon group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M16.175 13H4v-2h12.175l-5.6-5.6L12 4l8 8l-8 8l-1.425-1.4z"/></svg>
+</button>
+<button class="flex items-center justify-between p-stack-md bg-white border border-border-subtle text-primary rounded-xl hover:bg-surface-container-low transition-all group">
+<div class="flex items-center gap-4">
+<svg class="icon text-[32px]" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M3.875 19.125Q3 18.25 3 17H1V6q0-.825.588-1.412T3 4h14v4h3l3 4v5h-2q0 1.25-.875 2.125T18 20t-2.125-.875T15 17H9q0 1.25-.875 2.125T6 20t-2.125-.875m2.838-1.412Q7 17.425 7 17t-.288-.712T6 16t-.712.288T5 17t.288.713T6 18t.713-.288m12 0Q19 17.426 19 17t-.288-.712T18 16t-.712.288T17 17t.288.713T18 18t.713-.288M17 13h4.25L19 10h-2z"/></svg>
+<div class="text-left">
+<p class="font-headline-sm text-headline-sm">Lacak Pesanan</p>
+<p class="text-body-sm font-body-sm text-secondary">Cek status pengiriman real-time</p>
+</div>
+</div>
+<svg class="icon group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M16.175 13H4v-2h12.175l-5.6-5.6L12 4l8 8l-8 8l-1.425-1.4z"/></svg>
+</button>
+<button class="flex items-center justify-between p-stack-md bg-white border border-border-subtle text-primary rounded-xl hover:bg-surface-container-low transition-all group">
+<div class="flex items-center gap-4">
+<svg class="icon text-[32px]" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 21q-3.45 0-6.012-2.287T3.05 13H5.1q.35 2.6 2.313 4.3T12 19q2.925 0 4.963-2.037T19 12t-2.037-4.962T12 5q-1.725 0-3.225.8T6.25 8H9v2H3V4h2v2.35q1.275-1.6 3.113-2.475T12 3q1.875 0 3.513.713t2.85 1.924t1.925 2.85T21 12t-.712 3.513t-1.925 2.85t-2.85 1.925T12 21m2.8-4.8L11 12.4V7h2v4.6l3.2 3.2z"/></svg>
+<div class="text-left">
+<p class="font-headline-sm text-headline-sm">Riwayat Transaksi</p>
+<p class="text-body-sm font-body-sm text-secondary">Lihat invoice &amp; faktur pajak</p>
+</div>
+</div>
+<svg class="icon group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M16.175 13H4v-2h12.175l-5.6-5.6L12 4l8 8l-8 8l-1.425-1.4z"/></svg>
+</button>
+</div>
+</div>
+<!-- Main Dashboard Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Recent Orders Table -->
+<div class="col-span-12 xl:col-span-8 bg-white rounded-xl border border-border-subtle overflow-hidden">
+<div class="px-6 py-5 border-b border-border-subtle flex justify-between items-center">
+<h3 class="text-headline-sm font-headline-sm text-primary">Status Pesanan Terakhir</h3>
+<a class="text-label-md font-label-md text-primary hover:underline" href="#">Lihat Semua</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-6 py-3 text-label-sm font-label-sm text-outline uppercase">Order ID</th>
+<th class="px-6 py-3 text-label-sm font-label-sm text-outline uppercase">Produk Utama</th>
+<th class="px-6 py-3 text-label-sm font-label-sm text-outline uppercase">Tanggal</th>
+<th class="px-6 py-3 text-label-sm font-label-sm text-outline uppercase">Total</th>
+<th class="px-6 py-3 text-label-sm font-label-sm text-outline uppercase">Status</th>
+<th class="px-6 py-3"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 font-label-md text-label-md text-primary">#SBT-88210</td>
+<td class="px-6 py-4">
+<p class="text-body-sm font-body-sm font-semibold">Stainless Steel Wire Mesh M30</p>
+<p class="text-[12px] text-secondary">Qty: 50 Rolls</p>
+</td>
+<td class="px-6 py-4 text-body-sm">12 Okt 2024</td>
+<td class="px-6 py-4 text-body-sm font-bold">Rp 125.400.000</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-1 rounded text-[12px] font-bold bg-status-processing/10 text-status-processing">SEDANG DIPROSES</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-secondary hover:text-primary"><svg class="icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 20q-.825 0-1.412-.587T10 18t.588-1.412T12 16t1.413.588T14 18t-.587 1.413T12 20m0-6q-.825 0-1.412-.587T10 12t.588-1.412T12 10t1.413.588T14 12t-.587 1.413T12 14m0-6q-.825 0-1.412-.587T10 6t.588-1.412T12 4t1.413.588T14 6t-.587 1.413T12 8"/></svg></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 font-label-md text-label-md text-primary">#SBT-88195</td>
+<td class="px-6 py-4">
+<p class="text-body-sm font-body-sm font-semibold">Heavy Duty Hose Clamp 2"</p>
+<p class="text-[12px] text-secondary">Qty: 500 Pcs</p>
+</td>
+<td class="px-6 py-4 text-body-sm">08 Okt 2024</td>
+<td class="px-6 py-4 text-body-sm font-bold">Rp 8.750.000</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-1 rounded text-[12px] font-bold bg-status-completed/10 text-status-completed">DIKIRIM</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-secondary hover:text-primary"><svg class="icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 20q-.825 0-1.412-.587T10 18t.588-1.412T12 16t1.413.588T14 18t-.587 1.413T12 20m0-6q-.825 0-1.412-.587T10 12t.588-1.412T12 10t1.413.588T14 12t-.587 1.413T12 14m0-6q-.825 0-1.412-.587T10 6t.588-1.412T12 4t1.413.588T14 6t-.587 1.413T12 8"/></svg></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 font-label-md text-label-md text-primary">#SBT-88042</td>
+<td class="px-6 py-4">
+<p class="text-body-sm font-body-sm font-semibold">Expanded Metal Mesh 3mm</p>
+<p class="text-[12px] text-secondary">Qty: 20 Sheets</p>
+</td>
+<td class="px-6 py-4 text-body-sm">25 Sep 2024</td>
+<td class="px-6 py-4 text-body-sm font-bold">Rp 45.200.000</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-1 rounded text-[12px] font-bold bg-status-completed/10 text-status-completed">SELESAI</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-secondary hover:text-primary"><svg class="icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 20q-.825 0-1.412-.587T10 18t.588-1.412T12 16t1.413.588T14 18t-.587 1.413T12 20m0-6q-.825 0-1.412-.587T10 12t.588-1.412T12 10t1.413.588T14 12t-.587 1.413T12 14m0-6q-.825 0-1.412-.587T10 6t.588-1.412T12 4t1.413.588T14 6t-.587 1.413T12 8"/></svg></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Recommended Products -->
+<div class="col-span-12 xl:col-span-4 space-y-gutter">
+<div class="bg-white p-6 rounded-xl border border-border-subtle">
+<h3 class="text-headline-sm font-headline-sm text-primary mb-6">Produk Rekomendasi</h3>
+<div class="space-y-4">
+<!-- Product 1 -->
+<div class="group flex gap-4 p-3 hover:bg-surface-container-low rounded-lg transition-all border border-transparent hover:border-border-subtle">
+<div class="w-20 h-20 bg-surface-container rounded-md overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A close-up high-resolution photograph of high-grade stainless steel wire mesh with precise geometric weaving. The metal has a subtle industrial sheen and is presented in a clean, professional product photography style with neutral studio lighting and a minimal gray background, suitable for a B2B catalog." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkfu8jIW2NVCB7WBCPIZM3wYPA6ylyvGeSerk08vuzu8vUiYAjhLfwgehObBEc5hfOoExYFIEth8BRG2OhpM3E8zlAeF8RdQAQYn6ABhhhigNZ-gUFHjSYFLvPpOsDrori6wCbFYkhXzyc1pPLEnFF8iwAsyN0Kn9PdftQL00Ve7hVHMsnH3lh2t7Rus7JimB9D8gMJRb2rNNWiHR5LgNGg6j2ZnG9eEZHQcQc5MOg4hiXYaoTGoI2WS4HRqLBouA_mKDIioajYYY">
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-label-sm font-label-sm text-secondary uppercase mb-1">MESH</p>
+<p class="text-body-sm font-semibold truncate text-primary">Ultra-Fine Filter Mesh SS316</p>
+<p class="text-body-md font-bold text-primary-container mt-1">Rp 1.250.000 / m²</p>
+</div>
+<button class="self-center p-2 bg-secondary-container text-on-secondary-container rounded-full hover:bg-primary hover:text-white transition-colors">
+<svg class="icon text-[20px]" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M11 9V6H8V4h3V1h2v3h3v2h-3v3zM5.588 21.413Q5 20.825 5 20t.588-1.412T7 18t1.413.588T9 20t-.587 1.413T7 22t-1.412-.587m10 0Q15 20.825 15 20t.588-1.412T17 18t1.413.588T19 20t-.587 1.413T17 22t-1.412-.587M1 4V2h3.275l4.25 9h7l3.9-7H21.7l-4.4 7.95q-.275.5-.737.775T15.55 13H8.1L7 15h12v2H7q-1.125 0-1.713-.975T5.25 14.05L6.6 11.6L3 4z"/></svg>
+</button>
+</div>
+<!-- Product 2 -->
+<div class="group flex gap-4 p-3 hover:bg-surface-container-low rounded-lg transition-all border border-transparent hover:border-border-subtle">
+<div class="w-20 h-20 bg-surface-container rounded-md overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Professional studio shot of various industrial-grade hose clamps made of galvanized steel. The clamps are arranged neatly, showing their heavy-duty screw mechanism and metallic texture. The background is a crisp white to emphasize the clean industrial design and high-quality build." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClfb9OEbVEnz0KLppqZbfhqM0J9WXApiBa_HOdfKwaaF3heAR1uh1jRR63msTguWKmVOcb_Bl-UpiMdE01LpncQKu9w2BR_KdZDo6NVoIDDKfeHpZWgxpSkUMyFprJ3y7KgGo8E8i2Nk7xrc7s8k5CYBurdThKw-9uHTiUt-IWYZQtRmrlzp69vXsrXCF_UP73xSavZAAgTdfjUqE1BuEsmPdPhubF8EKal-5ljYR2W4XPc9-g-25v19wbEmMldkTEXmbsRS-prpc">
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-label-sm font-label-sm text-secondary uppercase mb-1">CLAMP</p>
+<p class="text-body-sm font-semibold truncate text-primary">Heavy Duty T-Bolt Clamp</p>
+<p class="text-body-md font-bold text-primary-container mt-1">Rp 45.000 / pcs</p>
+</div>
+<button class="self-center p-2 bg-secondary-container text-on-secondary-container rounded-full hover:bg-primary hover:text-white transition-colors">
+<svg class="icon text-[20px]" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M11 9V6H8V4h3V1h2v3h3v2h-3v3zM5.588 21.413Q5 20.825 5 20t.588-1.412T7 18t1.413.588T9 20t-.587 1.413T7 22t-1.412-.587m10 0Q15 20.825 15 20t.588-1.412T17 18t1.413.588T19 20t-.587 1.413T17 22t-1.412-.587M1 4V2h3.275l4.25 9h7l3.9-7H21.7l-4.4 7.95q-.275.5-.737.775T15.55 13H8.1L7 15h12v2H7q-1.125 0-1.713-.975T5.25 14.05L6.6 11.6L3 4z"/></svg>
+</button>
+</div>
+<!-- Product 3 -->
+<div class="group flex gap-4 p-3 hover:bg-surface-container-low rounded-lg transition-all border border-transparent hover:border-border-subtle">
+<div class="w-20 h-20 bg-surface-container rounded-md overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A detailed shot of a roll of galvanized square wire mesh for construction and industrial fencing. The mesh pattern is sharp and consistent, with the steel reflecting soft, diffused light. The aesthetic is modern and industrial, capturing the reliability and structural integrity of the material." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ15E97ctzxCv_UTz9_E_zgZ1dB1MwBb1GEsulYl8wzRu6iN9glqlPyvQ1Q2ljsAIPqXE0CQP3C2RJmAKX_Zn2xtlwgky3kiFuNyzIZIeBRHoylOuCgTd-U6p_nkrTPuIqepACP7mB2x7p87zpbxFprqC-4rc6lFZApatvS0Qh0wZtxv8Oy8vEqv8ylRI5CP3WE1TmcBnqwOe4gva1WuFRVYCRpVaS2RULo8_TebIohsTCubfb-KA8VDTUtH19X4t2u1ozxbQ0_O0">
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-label-sm font-label-sm text-secondary uppercase mb-1">MESH</p>
+<p class="text-body-sm font-semibold truncate text-primary">Galvanized Welded Wire Mesh</p>
+<p class="text-body-md font-bold text-primary-container mt-1">Rp 850.000 / roll</p>
+</div>
+<button class="self-center p-2 bg-secondary-container text-on-secondary-container rounded-full hover:bg-primary hover:text-white transition-colors">
+<svg class="icon text-[20px]" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M11 9V6H8V4h3V1h2v3h3v2h-3v3zM5.588 21.413Q5 20.825 5 20t.588-1.412T7 18t1.413.588T9 20t-.587 1.413T7 22t-1.412-.587m10 0Q15 20.825 15 20t.588-1.412T17 18t1.413.588T19 20t-.587 1.413T17 22t-1.412-.587M1 4V2h3.275l4.25 9h7l3.9-7H21.7l-4.4 7.95q-.275.5-.737.775T15.55 13H8.1L7 15h12v2H7q-1.125 0-1.713-.975T5.25 14.05L6.6 11.6L3 4z"/></svg>
+</button>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border-2 border-primary text-primary font-label-md text-label-md rounded-lg hover:bg-primary hover:text-white transition-all">
+                            Lihat Katalog Lengkap
+                        </button>
+</div>
+<!-- Tracking Quick View -->
+<div class="bg-primary-container text-on-primary p-6 rounded-xl border border-primary relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="text-headline-sm font-headline-sm mb-4">Lacak Pengiriman Terakhir</h4>
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
+<svg class="icon text-white" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M3.875 19.125Q3 18.25 3 17H1V6q0-.825.588-1.412T3 4h14v4h3l3 4v5h-2q0 1.25-.875 2.125T18 20t-2.125-.875T15 17H9q0 1.25-.875 2.125T6 20t-2.125-.875m2.838-1.412Q7 17.425 7 17t-.288-.712T6 16t-.712.288T5 17t.288.713T6 18t.713-.288m12 0Q19 17.426 19 17t-.288-.712T18 16t-.712.288T17 17t.288.713T18 18t.713-.288M17 13h4.25L19 10h-2z"/></svg>
+</div>
+<div>
+<p class="text-body-sm font-bold">Resi: SBT-LOG-202410-092</p>
+<p class="text-[12px] opacity-80">Estimasi Tiba: Besok, 14:00 WIB</p>
+</div>
+</div>
+<div class="relative pl-6 space-y-4 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-[2px] before:bg-white/30">
+<div class="relative">
+<div class="absolute -left-[1.35rem] top-1.5 w-3 h-3 rounded-full bg-white ring-4 ring-white/20"></div>
+<p class="text-body-sm font-bold">Transit di Gudang Surabaya</p>
+<p class="text-[11px] opacity-70">12 Okt, 09:15</p>
+</div>
+<div class="relative opacity-60">
+<div class="absolute -left-[1.35rem] top-1.5 w-3 h-3 rounded-full bg-white/50"></div>
+<p class="text-body-sm">Pesanan Dikirim</p>
+<p class="text-[11px]">11 Okt, 16:45</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-auto p-margin-desktop bg-surface-container border-t border-border-subtle flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-body-sm text-secondary">© 2024 CV SBT Industrial. All rights reserved.</p>
+<div class="flex gap-stack-md">
+<a class="text-label-sm font-label-sm text-secondary hover:text-primary transition-colors" href="#">Syarat &amp; Ketentuan</a>
+<a class="text-label-sm font-label-sm text-secondary hover:text-primary transition-colors" href="#">Kebijakan Privasi</a>
+<a class="text-label-sm font-label-sm text-secondary hover:text-primary transition-colors" href="#">Pusat Hubungi</a>
+</div>
+</footer>
+</main>
+<!-- Floating Action Button - Only for Dashboard context -->
+<button class="fixed bottom-margin-desktop right-margin-desktop w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform z-50">
+<svg class="icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M11 21v-2h8v-7.1q0-2.925-2.037-4.962T12 4.9T7.038 6.938T5 11.9V18H4q-.825 0-1.412-.587T2 16v-2q0-.525.263-.987T3 12.275l.075-1.325q.2-1.7.988-3.15t1.975-2.525T8.762 3.6T12 3t3.225.6t2.725 1.663t1.975 2.512t1 3.15l.075 1.3q.475.225.738.675t.262.95v2.3q0 .5-.262.95t-.738.675V19q0 .825-.587 1.413T19 21zm-2.713-7.287Q8 13.425 8 13t.288-.712T9 12t.713.288T10 13t-.288.713T9 14t-.712-.288m6 0Q14 13.426 14 13t.288-.712T15 12t.713.288T16 13t-.288.713T15 14t-.712-.288M6.025 12.45Q5.85 9.8 7.625 7.9T12.05 6q2.225 0 3.913 1.413T18 11.025Q15.725 11 13.813 9.8t-2.938-3.25q-.4 2-1.687 3.563T6.025 12.45"/></svg>
+</button>
+<script>
+        // Micro-interactions and UI logic
+        document.querySelectorAll('a, button').forEach(elem => {
+            elem.addEventListener('mousedown', () => {
+                elem.classList.add('scale-95');
+            });
+            elem.addEventListener('mouseup', () => {
+                elem.classList.remove('scale-95');
+            });
+            elem.addEventListener('mouseleave', () => {
+                elem.classList.remove('scale-95');
+            });
+        });
+
+        // Search bar interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary');
+        });
+    </script>
+
+
+</body></html>

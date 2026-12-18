@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Atur Ulang Kata Sandi | CV SBT Industrial Supplier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+
+
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#eff1f3",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "status-cancelled": "#ef4444",
+                    "surface-container-high": "#e6e8ea",
+                    "on-background": "#191c1e",
+                    "inverse-primary": "#b6c4ff",
+                    "surface-variant": "#e0e3e5",
+                    "status-verified": "#10b981",
+                    "on-surface-variant": "#444651",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-container-low": "#f2f4f6",
+                    "primary": "#00236f",
+                    "primary-container": "#1e3a8a",
+                    "on-primary-fixed-variant": "#264191",
+                    "surface-container": "#eceef0",
+                    "on-tertiary-container": "#f39461",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "status-shipped": "#8b5cf6",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#d8dadc",
+                    "on-surface": "#191c1e",
+                    "tertiary-fixed-dim": "#ffb691",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#d0e1fb",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "on-error-container": "#93000a",
+                    "status-processing": "#3b82f6",
+                    "surface-bright": "#f7f9fb",
+                    "tertiary": "#4b1c00",
+                    "outline": "#757682",
+                    "secondary-fixed": "#d3e4fe",
+                    "primary-fixed": "#dce1ff",
+                    "status-completed": "#059669",
+                    "surface-tint": "#4059aa",
+                    "surface": "#f7f9fb",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#c5c5d3",
+                    "on-primary-container": "#90a8ff",
+                    "status-pending": "#f59e0b",
+                    "tertiary-container": "#6e2c00",
+                    "on-tertiary-fixed-variant": "#773205",
+                    "background": "#f7f9fb",
+                    "on-tertiary-fixed": "#341100",
+                    "on-secondary-fixed": "#0b1c30",
+                    "secondary": "#505f76",
+                    "on-secondary-container": "#54647a",
+                    "border-subtle": "#e2e8f0",
+                    "inverse-surface": "#2d3133",
+                    "on-primary-fixed": "#00164e",
+                    "tertiary-fixed": "#ffdbcb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "stack-lg": "48px",
+                    "stack-sm": "12px",
+                    "stack-md": "24px",
+                    "margin-desktop": "32px",
+                    "gutter": "24px",
+                    "container-max-width": "1280px",
+                    "stack-xs": "4px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "body-sm": ["Inter"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+            color: #191c1e;
+        }
+        .industrial-pattern {
+            background-image: radial-gradient(#00236f 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            opacity: 0.05;
+        }
+        .login-card {
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+<main class="flex-grow flex items-center justify-center relative overflow-hidden px-margin-mobile md:px-margin-desktop py-stack-lg">
+<!-- Background elements for industrial feel -->
+<div class="absolute inset-0 industrial-pattern pointer-events-none"></div>
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-primary opacity-5 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-24 -right-24 w-96 h-96 bg-primary-container opacity-5 rounded-full blur-3xl"></div>
+<div class="w-full max-w-[440px] z-10">
+<!-- Brand Identity -->
+<div class="text-center mb-stack-md">
+<div class="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-lg mb-4 text-white">
+<svg class="icon text-4xl" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M2 22V9.975L9 7v2l5-2v3h8v12zm9-4h2v-4h-2zm-4 0h2v-4H7zm8 0h2v-4h-2zm6.8-9.5h-4.625l.85-6.5H21z"/></svg>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">CV SBT</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Industrial Supplier Portal</p>
+</div>
+<!-- Reset Password Form Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg login-card p-8 md:p-10">
+<div class="mb-stack-md">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Reset Password</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Atur Ulang Kata Sandi</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Masukkan token yang dikirim ke email Anda dan kata sandi baru.</p>
+</div>
+<form action="/reset-password" class="space-y-stack-md" method="POST">
+<!-- Token Field -->
+<div class="space-y-stack-xs">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="token">Token Verifikasi</label>
+<div class="relative">
+<svg class="icon absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2m-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2m3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1z"/></svg>
+<input class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-body-md text-body-md" id="token" name="token" placeholder="Masukkan token verifikasi" required="" type="text"/>
+</div>
+</div>
+<!-- New Password Field -->
+<div class="space-y-stack-xs">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="password">Kata Sandi Baru</label>
+<div class="relative">
+<svg class="icon absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M6 22q-.825 0-1.412-.587T4 20V10q0-.825.588-1.412T6 8h1V6q0-2.075 1.463-3.537T12 1t3.538 1.463T17 6v2h1q.825 0 1.413.588T20 10v10q0 .825-.587 1.413T18 22zm7.413-5.587Q14 15.825 14 15t-.587-1.412T12 13t-1.412.588T10 15t.588 1.413T12 17t1.413-.587M9 8h6V6q0-1.25-.875-2.125T12 3t-2.125.875T9 6z"/></svg>
+<input class="w-full pl-10 pr-12 py-3 bg-white border border-outline-variant rounded focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-body-md text-body-md" id="password" name="password" placeholder="Masukkan kata sandi baru (min. 6 karakter)" required="" type="password" minlength="6"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors" type="button" onclick="togglePassword('password', this)">
+<svg class="icon text-[20px]" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M15.188 14.688Q16.5 13.375 16.5 11.5t-1.312-3.187T12 7T8.813 8.313T7.5 11.5t1.313 3.188T12 16t3.188-1.312m-5.1-1.276Q9.3 12.625 9.3 11.5t.788-1.912T12 8.8t1.913.788t.787 1.912t-.787 1.913T12 14.2t-1.912-.787m-4.738 3.55Q2.35 14.925 1 11.5q1.35-3.425 4.35-5.462T12 4t6.65 2.038T23 11.5q-1.35 3.425-4.35 5.463T12 19t-6.65-2.037"/></svg>
+</button>
+</div>
+</div>
+<!-- Confirm Password Field -->
+<div class="space-y-stack-xs">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="password_confirm">Konfirmasi Kata Sandi Baru</label>
+<div class="relative">
+<svg class="icon absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M6 22q-.825 0-1.412-.587T4 20V10q0-.825.588-1.412T6 8h1V6q0-2.075 1.463-3.537T12 1t3.538 1.463T17 6v2h1q.825 0 1.413.588T20 10v10q0 .825-.587 1.413T18 22zm7.413-5.587Q14 15.825 14 15t-.587-1.412T12 13t-1.412.588T10 15t.588 1.413T12 17t1.413-.587M9 8h6V6q0-1.25-.875-2.125T12 3t-2.125.875T9 6z"/></svg>
+<input class="w-full pl-10 pr-12 py-3 bg-white border border-outline-variant rounded focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-body-md text-body-md" id="password_confirm" name="password_confirm" placeholder="Ulangi kata sandi baru" required="" type="password" minlength="6"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors" type="button" onclick="togglePassword('password_confirm', this)">
+<svg class="icon text-[20px]" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M15.188 14.688Q16.5 13.375 16.5 11.5t-1.312-3.187T12 7T8.813 8.313T7.5 11.5t1.313 3.188T12 16t3.188-1.312m-5.1-1.276Q9.3 12.625 9.3 11.5t.788-1.912T12 8.8t1.913.788t.787 1.912t-.787 1.913T12 14.2t-1.912-.787m-4.738 3.55Q2.35 14.925 1 11.5q1.35-3.425 4.35-5.462T12 4t6.65 2.038T23 11.5q-1.35 3.425-4.35 5.463T12 19t-6.65-2.037"/></svg>
+</button>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-primary-container text-white py-3.5 px-6 rounded-lg font-headline-sm text-headline-sm hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-sm" type="submit">
+                        Atur Ulang Kata Sandi
+                        <svg class="icon text-[20px]" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+</button>
+</form>
+<!-- Back to Login -->
+<div class="mt-8 pt-6 border-t border-outline-variant text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                        Belum menerima token?
+                        <a class="text-primary font-bold hover:underline ml-1" href="/forgot-password">Kirim Ulang</a>
+</p>
+</div>
+</div>
+<!-- Trust Badges / Info -->
+<div class="mt-stack-md flex flex-wrap justify-center gap-6 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="flex items-center gap-2">
+<svg class="icon text-[20px]" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M10.95 15.55L16.6 9.9l-1.425-1.425L10.95 12.7l-2.1-2.1l-1.425 1.425zM12 22q-3.475-.875-5.737-3.988T4 11.1V5l8-3l8 3v6.1q0 3.8-2.262 6.913T12 22"/></svg>
+<span class="font-label-sm text-label-sm">Secure Connection</span>
+</div>
+<div class="flex items-center gap-2">
+<svg class="icon text-[20px]" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M5 22q-.825 0-1.412-.587T3 20V8.725q-.45-.275-.725-.712T2 7V4q0-.825.588-1.412T4 2h16q.825 0 1.413.588T22 4v3q0 .575-.275 1.013T21 8.724V20q0 .825-.587 1.413T19 22zM4 7h16V4H4zm5 7h6v-2H9z"/></svg>
+<span class="font-label-sm text-label-sm">Industrial Grade</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Component (Corporate Style) -->
+<footer class="w-full mt-auto bg-surface-container-low border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop py-stack-md max-w-container-max-width mx-auto gap-4">
+<div class="flex flex-col items-center md:items-start gap-1">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">CV SBT</span>
+<span class="font-body-sm text-body-sm text-secondary">© 2024 CV SBT Industrial Supplier. All rights reserved.</span>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-body-sm text-body-sm text-secondary hover:text-primary transition-colors" href="#">Syarat &amp; Ketentuan</a>
+<a class="font-body-sm text-body-sm text-secondary hover:text-primary transition-colors" href="#">Kebijakan Privasi</a>
+<a class="font-body-sm text-body-sm text-secondary hover:text-primary transition-colors" href="#">Kontak Kami</a>
+<a class="font-body-sm text-body-sm text-secondary hover:text-primary transition-colors" href="#">Lokasi Gudang</a>
+</div>
+</div>
+</footer>
+<script>
+        function togglePassword(fieldId, btn) {
+            const input = document.getElementById(fieldId);
+            const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+            input.setAttribute('type', type);
+            const svg = btn.querySelector('svg');
+            svg.outerHTML = type === 'password'
+                ? '<svg class="icon text-[20px]" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M15.188 14.688Q16.5 13.375 16.5 11.5t-1.312-3.187T12 7T8.813 8.313T7.5 11.5t1.313 3.188T12 16t3.188-1.312m-5.1-1.276Q9.3 12.625 9.3 11.5t.788-1.912T12 8.8t1.913.788t.787 1.912t-.787 1.913T12 14.2t-1.912-.787m-4.738 3.55Q2.35 14.925 1 11.5q1.35-3.425 4.35-5.462T12 4t6.65 2.038T23 11.5q-1.35 3.425-4.35 5.463T12 19t-6.65-2.037"/></svg>'
+                : '<svg class="icon text-[20px]" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="m19.8 22.6l-4.2-4.15q-.875.275-1.762.413T12 19q-3.775 0-6.725-2.087T1 11.5q.525-1.325 1.325-2.463T4.15 7L1.4 4.2l1.4-1.4l18.4 18.4zM12 16q.275 0 .513-.025t.512-.1l-5.4-5.4q-.075.275-.1.513T7.5 11.5q0 1.875 1.313 3.188T12 16m7.3.45l-3.175-3.15q.175-.425.275-.862t.1-.938q0-1.875-1.312-3.187T12 7q-.5 0-.937.1t-.863.3L7.65 4.85q1.025-.425 2.1-.637T12 4q3.775 0 6.725 2.088T23 11.5q-.575 1.475-1.513 2.738T19.3 16.45m-4.625-4.6l-3-3q.7-.125 1.288.113t1.012.687t.613 1.038t.087 1.162"/></svg>';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('focus', () => {
+                    input.parentElement.classList.add('ring-2', 'ring-primary/10');
+                });
+                input.addEventListener('blur', () => {
+                    input.parentElement.classList.remove('ring-2', 'ring-primary/10');
+                });
+            });
+        });
+    </script>
+</body></html>
